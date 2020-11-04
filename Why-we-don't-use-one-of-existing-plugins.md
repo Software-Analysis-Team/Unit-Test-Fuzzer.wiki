@@ -1,9 +1,32 @@
+## Test generation stages:
+1. Test scenario creation (calling methods and creating arguments for them)
+* Genetic algorithms, machine learning, …
+2. Selection of argument values (fuzzing)
+* Black box fuzzing - random
+* White box fuzzing - code based
+* Gray box fuzzing - feedback based
+
+**Goal**: test and compare different combinations of tools/algorithms from the first and second stages
+
+**Task**: find an Intellij plugin for convenient work with algorithms of fuzzing and test generation
+
 ## Selection metrics:
-* generates junit test classes
+* Generates JUnit tests for the selected class
 * 1000+ downloads on https://plugins.jetbrains.com
 
+## Comparison metrics:
+* Free 
+* Open-source (ability to modify source code)
+* Active support (ability to modify source code without long refactoring or bug-fixing)
+* Generation options (ability to choose different fuzzers and scenario generation tools) 
+
 ## Сomparison table:
-![Comparison](https://i.postimg.cc/wTdW677c/Screenshot-2020-10-14-at-16-40-17.png)
+![Comparison](https://i.ibb.co/71JbsrL/Screenshot-2020-11-04-at-15-13-15.png)
+
+## Conclusion: 
+It turns out that none of the observed plugins fits our goal (they work with concrete tools). Also, it seems more reasonable to implement a plugin from scratch because all we can reuse is running action, the rest of the functionality is different. 
+
+### Some additional information:
 
 ### [JUnitGenerator V2.​0](https://plugins.jetbrains.com/plugin/3064-junitgenerator-v2-0 )
 + access to a large amount of metadata making the generated tests very dynamic 
@@ -39,7 +62,4 @@
 
 ### [Diffblue](https://plugins.jetbrains.com/plugin/14946-diffblue-cover-community-edition--unit-test-generator )
 + configurable test naming convention
-- not an open-source 
-
-## Conclusion: 
-EvoSuite Plugin and TestMe can be chosen to modify. But we need poor functionality to test our algorithm so it seems easier to implement plugin on our own and don't struggle with inner-projects dependencies we do not need.
+- not an open-source
